@@ -4,11 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0F294A" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Catálogo VIP de Imóveis | Sorocaba</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --primary: #0F294A;
@@ -22,7 +18,7 @@
       --whatsapp: #16A34A;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
 
     header {
@@ -35,10 +31,11 @@
     }
     .broker-card { display: flex; align-items: center; gap: 14px; max-width: 600px; margin: 0 auto; }
     .broker-avatar {
-      width: 64px; height: 64px; border-radius: 50%;
-      border: 2.5px solid var(--accent); object-fit: cover; background: #fff; flex-shrink: 0;
+      width: 62px; height: 62px; border-radius: 50%;
+      border: 2.5px solid var(--accent); background: #fff; color: var(--primary);
+      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.3rem; flex-shrink: 0;
     }
-    .broker-info h1 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; }
+    .broker-info h1 { font-size: 1.15rem; font-weight: 800; }
     .broker-info p { font-size: 0.8rem; color: #CBD5E1; margin-top: 2px; }
     .creci-badge {
       display: inline-block; margin-top: 6px; padding: 3px 10px;
@@ -52,13 +49,12 @@
       background: #fff; font-size: 0.9rem; box-shadow: 0 4px 15px rgba(0,0,0,0.06); outline: none;
     }
     .filters {
-      display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 14px; max-width: 600px; margin: 0 auto; scrollbar-width: none;
+      display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 14px; max-width: 600px; margin: 0 auto;
     }
-    .filters::-webkit-scrollbar { display: none; }
     .filter-btn {
       padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border);
       background: #fff; color: var(--muted); font-size: 0.82rem; font-weight: 600;
-      white-space: nowrap; cursor: pointer; transition: 0.2s;
+      white-space: nowrap; cursor: pointer;
     }
     .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
@@ -68,19 +64,22 @@
       margin-bottom: 18px; border: 1px solid var(--border);
       box-shadow: 0 6px 18px rgba(15, 41, 74, 0.06);
     }
-    .img-wrap { position: relative; height: 215px; background: #CBD5E1; }
-    .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .img-banner {
+      position: relative; height: 180px;
+      background: linear-gradient(135deg, #1E3A5F 0%, #0F294A 100%);
+      display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.25); font-size: 3.5rem;
+    }
     .badge-status {
-      position: absolute; top: 12px; left: 12px; background: var(--primary);
-      color: #fff; padding: 5px 12px; border-radius: 8px; font-size: 0.72rem; font-weight: 700;
+      position: absolute; top: 12px; left: 12px; background: var(--accent);
+      color: #0F294A; padding: 5px 12px; border-radius: 8px; font-size: 0.72rem; font-weight: 800;
     }
     .badge-fin {
       position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.95);
       color: var(--primary); padding: 5px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 700;
     }
     .price-tag {
-      position: absolute; bottom: 12px; left: 12px; background: rgba(15, 41, 74, 0.94);
-      color: #fff; padding: 6px 14px; border-radius: 10px; font-size: 1.05rem; font-weight: 800;
+      position: absolute; bottom: 12px; left: 12px; background: rgba(15, 41, 74, 0.95);
+      color: #fff; padding: 6px 14px; border-radius: 10px; font-size: 1.05rem; font-weight: 800; border: 1px solid rgba(255,255,255,0.2);
     }
 
     .card-body { padding: 16px; }
@@ -152,7 +151,7 @@
 
   <header>
     <div class="broker-card">
-      <img id="brokerPhoto" class="broker-avatar" src="" alt="Foto Corretora">
+      <div class="broker-avatar" id="brokerInitials">CA</div>
       <div class="broker-info">
         <h1 id="brokerName"></h1>
         <p id="brokerSubtitle"></p>
@@ -219,3 +218,13 @@
       Imóveis
     </button>
     <button class="nav-item" id="navSim" onclick="switchTab('simulador')">
+      <span style="font-size:1.2rem;">🧮</span>
+      Simular Parcela
+    </button>
+    <button class="nav-item" onclick="contatoDireto()">
+      <span style="font-size:1.2rem;">💬</span>
+      Falar Direto
+    </button>
+  </nav>
+
+  <script>
