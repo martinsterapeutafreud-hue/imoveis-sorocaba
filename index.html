@@ -1,103 +1,47 @@
-  <script>
-    var CONFIG = {
-      iniciais: "CA",
-      nome: "Camila Andrade | Imóveis",
-      subtitulo: "Especialista em Imóveis em Sorocaba e Região",
-      creci: "CRECI-SP 248.910-F",
-      whatsapp: "5515991238115"
-    };
-
-    var IMOVEIS = [
-      { id: 1, tipo: "Casa", icone: "🏡", status: "Exclusivo", bairro: "Parque Campolim • Sorocaba", titulo: "Casa Térrea Moderna em Condomínio Fechado", preco: "R$ 890.000", valorNum: 890000, quartos: 3, banheiros: 4, vagas: 4, area: "185m²", descricao: "Casa térrea com 3 suítes, área gourmet completa com churrasqueira, piscina aquecida e acabamento em porcelanato próximo ao Iguatemi Esplanada." },
-      { id: 2, tipo: "Apartamento", icone: "🏢", status: "Pronto para Morar", bairro: "Wanel Ville • Sorocaba", titulo: "Apartamento Alto Padrão com Varanda Gourmet", preco: "R$ 420.000", valorNum: 420000, quartos: 2, banheiros: 2, vagas: 2, area: "74m²", descricao: "Andar alto com vista livre, 2 dormitórios (1 suíte), sala dois ambientes integrada à varanda gourmet e condomínio clube completo." },
-      { id: 3, tipo: "Casa", icone: "🏠", status: "Oportunidade", bairro: "Éden • Sorocaba", titulo: "Sobrado Novo com Espaço Gourmet e Quintal", preco: "R$ 365.000", valorNum: 365000, quartos: 3, banheiros: 3, vagas: 2, area: "130m²", descricao: "Sobrado recém-construído em rua tranquila no Éden, próximo a comércios e fácil acesso à Castelinho. Aceita FGTS e financiamento." },
-      { id: 4, tipo: "Terreno", icone: "🌳", status: "Lançamento", bairro: "Alto da Boa Vista • Sorocaba", titulo: "Terreno Plano em Condomínio de Alto Padrão", preco: "R$ 310.000", valorNum: 310000, quartos: "-", banheiros: "-", vagas: "-", area: "300m²", descricao: "Lote 100% plano pronto para construir, segurança 24h, lago privativo, quadras de tênis e beach tennis." }
-    ];
-
-    var currentFilter = "todos";
-    document.getElementById("brokerInitials").innerText = CONFIG.iniciais;
-    document.getElementById("brokerName").innerText = CONFIG.nome;
-    document.getElementById("brokerSubtitle").innerText = CONFIG.subtitulo;
-    document.getElementById("brokerCreci").innerText = CONFIG.creci;
-
-    function setFilter(tipo, btn) {
-      currentFilter = tipo;
-      document.querySelectorAll(".filter-btn").forEach(function(b) { b.classList.remove("active"); });
-      btn.classList.add("active");
-      renderProperties();
-    }
-
-    function abrirWpp(texto) {
-      var link = "https:" + "https://wa.me" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto);
-      window.open(link, "_blank");
-    }
-
-    function renderProperties() {
-      var search = document.getElementById("searchInput").value.toLowerCase();
-      var list = document.getElementById("propertyList");
-      list.innerHTML = "";
-      IMOVEIS.forEach(function(item) {
-        var matchTipo = currentFilter === "todos" || item.tipo === currentFilter;
-        var matchBusca = item.bairro.toLowerCase().indexOf(search) !== -1 || item.titulo.toLowerCase().indexOf(search) !== -1;
-        if (matchTipo && matchBusca) {
-          var card = document.createElement("div");
-          card.className = "property-card";
-          card.innerHTML = '<div class="img-banner"><span>' + item.icone + '</span><span class="badge-status">' + item.status + '</span><span class="badge-fin">Aceita Financiamento</span><span class="price-tag">' + item.preco + '</span></div>' +
-            '<div class="card-body"><div class="card-neighborhood">' + item.bairro + '</div><div class="card-title">' + item.titulo + '</div>' +
-            '<div class="specs"><div><strong>' + item.quartos + '</strong>Quartos</div><div><strong>' + item.banheiros + '</strong>Banh.</div><div><strong>' + item.vagas + '</strong>Vagas</div><div><strong>' + item.area + '</strong>Área</div></div>' +
-            '<div class="card-actions"><button class="btn btn-outline" onclick="openModal(' + item.id + ')">Ver Detalhes</button><button class="btn btn-wpp" onclick="agendarImovel(' + item.id + ')">📲 Agendar Visita</button></div></div>';
-          list.appendChild(card);
-        }
-      });
-    }
-
-    function agendarImovel(id) {
-      var item = IMOVEIS.find(function(i) { return i.id === id; });
-      abrirWpp("Olá! Vi o imóvel *" + item.titulo + "* (" + item.bairro + " - " + item.preco + ") e gostaria de agendar uma visita.");
-    }
-
-    function openModal(id) {
-      var item = IMOVEIS.find(function(i) { return i.id === id; });
-      document.getElementById("modalBody").innerHTML = '<button class="modal-close" onclick="closeModal()">✕</button><span class="card-neighborhood">' + item.bairro + '</span><h2 style="margin:6px 0 10px;font-size:1.2rem;">' + item.titulo + '</h2><div style="font-size:1.3rem;font-weight:800;color:var(--primary);margin-bottom:10px;">' + item.preco + '</div><p style="font-size:0.9rem;line-height:1.5;margin-bottom:18px;">' + item.descricao + '</p><div class="card-actions"><button class="btn btn-outline" onclick="simularImovel(' + item.valorNum + ')">🧮 Simular Parcela</button><button class="btn btn-wpp" onclick="agendarImovel(' + item.id + ')">📲 WhatsApp</button></div>';
-      document.getElementById("detailModal").classList.add("open");
-    }
-
-    function closeModal() { document.getElementById("detailModal").classList.remove("open"); }
-
-    function simularImovel(valor) {
-      closeModal();
-      document.getElementById("simValor").value = valor;
-      document.getElementById("simEntrada").value = Math.round(valor * 0.2);
-      calcularSimulacao();
-      switchTab("simulador");
-    }
-
-    function switchTab(tab) {
-      document.getElementById("tabCatalogo").classList.toggle("hidden", tab !== "catalogo");
-      document.getElementById("tabSimulador").classList.toggle("hidden", tab !== "simulador");
-      document.getElementById("navCat").classList.toggle("active", tab === "catalogo");
-      document.getElementById("navSim").classList.toggle("active", tab === "simulador");
-    }
-
-    function calcularSimulacao() {
-      var valor = parseFloat(document.getElementById("simValor").value) || 0;
-      var entrada = parseFloat(document.getElementById("simEntrada").value) || 0;
-      var meses = (parseInt(document.getElementById("simPrazo").value) || 30) * 12;
-      var financiado = Math.max(0, valor - entrada);
-      var taxa = 0.0085;
-      var parcela = financiado > 0 ? (financiado * taxa) / (1 - Math.pow(1 + taxa, -meses)) : 0;
-      document.getElementById("resFinanciado").innerText = financiado.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
-      document.getElementById("resParcela").innerText = parcela.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }) + "/mês";
-    }
-
-    function enviarSimulacaoWhatsApp() {
-      abrirWpp("Olá! Fiz uma simulação no seu app:\n• Imóvel: R$ " + document.getElementById("simValor").value + "\n• Entrada: R$ " + document.getElementById("simEntrada").value + "\n• Parcela: " + document.getElementById("resParcela").innerText);
-    }
-
-    function contatoDireto() { abrirWpp("Olá! Vim pelo seu Catálogo VIP de Imóveis e gostaria de atendimento."); }
-
-    renderProperties();
-    calcularSimulacao();
-  </script>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Imóveis Sorocaba VIP</title>
+<style>
+body{margin:0;font-family:sans-serif;background:#f0f4f8;color:#1e293b;padding-bottom:70px}
+header{background:#0f294a;color:#fff;padding:20px;border-radius:0 0 20px 20px}
+.creci{background:#c59b27;color:#0f294a;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:700}
+.box{padding:15px;max-width:500px;margin:auto}
+.card{background:#fff;border-radius:15px;padding:15px;margin-bottom:15px;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.preco{font-size:20px;font-weight:800;color:#0f294a;margin:8px 0}
+.btn{display:block;text-align:center;background:#16a34a;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:700;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <h2 style="margin:0 0 5px">Camila Andrade | Imóveis</h2>
+  <div style="font-size:13px;opacity:.85;margin-bottom:8px">Especialista em Imóveis • Sorocaba/SP</div>
+  <span class="creci">CRECI-SP 248.910-F</span>
+</header>
+<div class="box">
+  <div class="card">
+    <small style="color:#1b4275;font-weight:700">PARQUE CAMPOLIM • SOROCABA</small>
+    <h3 style="margin:5px 0">🏡 Casa Térrea Condomínio Fechado</h3>
+    <div style="font-size:13px;color:#64748b">3 Suítes • 4 Vagas • Área Gourmet • 185m²</div>
+    <div class="preco">R$ 890.000</div>
+    <a class="btn" href="https://wa.me">📲 Agendar Visita no WhatsApp</a>
+  </div>
+  <div class="card">
+    <small style="color:#1b4275;font-weight:700">WANEL VILLE • SOROCABA</small>
+    <h3 style="margin:5px 0">🏢 Apartamento Varanda Gourmet</h3>
+    <div style="font-size:13px;color:#64748b">2 Quartos (1 Suíte) • 2 Vagas • 74m²</div>
+    <div class="preco">R$ 420.000</div>
+    <a class="btn" href="https://wa.me">📲 Agendar Visita no WhatsApp</a>
+  </div>
+  <div class="card">
+    <small style="color:#1b4275;font-weight:700">ÉDEN • SOROCABA</small>
+    <h3 style="margin:5px 0">🏠 Sobrado Novo com Espaço Gourmet</h3>
+    <div style="font-size:13px;color:#64748b">3 Quartos • 2 Vagas • Aceita FGTS • 130m²</div>
+    <div class="preco">R$ 365.000</div>
+    <a class="btn" href="https://wa.me">📲 Agendar Visita no WhatsApp</a>
+  </div>
+</div>
 </body>
 </html>
