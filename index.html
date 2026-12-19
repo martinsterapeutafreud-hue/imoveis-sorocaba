@@ -1,179 +1,5 @@
-  <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0F294A" />
-  <title>Catálogo VIP de Imóveis | Sorocaba</title>
-  <style>
-    :root {
-      --primary: #0F294A;
-      --primary-light: #1B4275;
-      --accent: #C59B27;
-      --bg: #F4F7FA;
-      --card: #FFFFFF;
-      --text: #1E293B;
-      --muted: #64748B;
-      --border: #E2E8F0;
-      --whatsapp: #16A34A;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
-    header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-      color: #fff; padding: 22px 18px 26px;
-      border-bottom-left-radius: 24px; border-bottom-right-radius: 24px;
-      box-shadow: 0 10px 25px rgba(15, 41, 74, 0.18);
-    }
-    .broker-card { display: flex; align-items: center; gap: 14px; max-width: 600px; margin: 0 auto; }
-    .broker-avatar {
-      width: 62px; height: 62px; border-radius: 50%;
-      border: 2.5px solid var(--accent); background: #fff; color: var(--primary);
-      display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.3rem; flex-shrink: 0;
-    }
-    .broker-info h1 { font-size: 1.15rem; font-weight: 800; }
-    .broker-info p { font-size: 0.8rem; color: #CBD5E1; margin-top: 2px; }
-    .creci-badge {
-      display: inline-block; margin-top: 6px; padding: 3px 10px;
-      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 20px; font-size: 0.72rem; font-weight: 600; color: #F8FAFC;
-    }
-    .search-box { margin: -16px auto 14px; padding: 0 16px; max-width: 600px; position: relative; z-index: 5; }
-    .search-box input {
-      width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border);
-      background: #fff; font-size: 0.9rem; box-shadow: 0 4px 15px rgba(0,0,0,0.06); outline: none;
-    }
-    .filters { display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 14px; max-width: 600px; margin: 0 auto; }
-    .filter-btn {
-      padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border);
-      background: #fff; color: var(--muted); font-size: 0.82rem; font-weight: 600; white-space: nowrap; cursor: pointer;
-    }
-    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .container { padding: 0 16px; max-width: 600px; margin: 0 auto; }
-    .property-card {
-      background: var(--card); border-radius: 18px; overflow: hidden;
-      margin-bottom: 18px; border: 1px solid var(--border); box-shadow: 0 6px 18px rgba(15, 41, 74, 0.06);
-    }
-    .img-banner {
-      position: relative; height: 170px;
-      background: linear-gradient(135deg, #1E3A5F 0%, #0F294A 100%);
-      display: flex; align-items: center; justify-content: center; font-size: 3.5rem;
-    }
-    .badge-status {
-      position: absolute; top: 12px; left: 12px; background: var(--accent);
-      color: #0F294A; padding: 5px 12px; border-radius: 8px; font-size: 0.72rem; font-weight: 800;
-    }
-    .badge-fin {
-      position: absolute; top: 12px; right: 12px; background: rgba(255,255,255,0.95);
-      color: var(--primary); padding: 5px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: 700;
-    }
-    .price-tag {
-      position: absolute; bottom: 12px; left: 12px; background: rgba(15, 41, 74, 0.95);
-      color: #fff; padding: 6px 14px; border-radius: 10px; font-size: 1.05rem; font-weight: 800; border: 1px solid rgba(255,255,255,0.2);
-    }
-    .card-body { padding: 16px; }
-    .card-neighborhood { font-size: 0.75rem; font-weight: 700; color: var(--primary-light); text-transform: uppercase; }
-    .card-title { font-size: 1.05rem; font-weight: 700; margin: 4px 0 12px; color: var(--text); }
-    .specs {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-      padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-      text-align: center; font-size: 0.78rem; color: var(--muted);
-    }
-    .specs strong { display: block; color: var(--text); font-size: 0.88rem; }
-    .card-actions { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; margin-top: 14px; }
-    .btn {
-      padding: 12px 10px; border-radius: 11px; border: none; font-size: 0.84rem;
-      font-weight: 700; cursor: pointer; text-align: center; display: flex; align-items: center; justify-content: center; gap: 6px;
-    }
-    .btn-outline { background: #EEF2F6; color: var(--primary); }
-    .btn-wpp { background: var(--whatsapp); color: #fff; }
-    .sim-box { background: #fff; padding: 20px; border-radius: 18px; border: 1px solid var(--border); }
-    .sim-box h2 { font-size: 1.1rem; color: var(--primary); margin-bottom: 6px; }
-    .sim-box p.sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 16px; }
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 5px; }
-    .form-group input, .form-group select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 0.95rem; }
-    .sim-result { background: #F0F5FA; border-left: 4px solid var(--primary); padding: 14px; border-radius: 10px; margin: 16px 0; }
-    .sim-result div { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 0.88rem; }
-    .sim-result strong { color: var(--primary); font-size: 1rem; }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72); z-index: 50; align-items: flex-end; justify-content: center; }
-    .modal.open { display: flex; }
-    .modal-content { background: #fff; width: 100%; max-width: 600px; border-top-left-radius: 24px; border-top-right-radius: 24px; padding: 20px; max-height: 88vh; overflow-y: auto; }
-    .modal-close { float: right; background: #EEF2F6; border: none; width: 34px; height: 34px; border-radius: 50%; font-weight: 800; cursor: pointer; font-size: 1rem; }
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
-      border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 0; z-index: 40;
-    }
-    .nav-item { background: none; border: none; color: var(--muted); font-size: 0.75rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-    .nav-item.active { color: var(--primary); }
-    .hidden { display: none; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="broker-card">
-      <div class="broker-avatar" id="brokerInitials">CA</div>
-      <div class="broker-info">
-        <h1 id="brokerName">Camila Andrade | Imóveis</h1>
-        <p id="brokerSubtitle">Especialista em Imóveis em Sorocaba e Região</p>
-        <span class="creci-badge" id="brokerCreci">CRECI-SP 248.910-F</span>
-      </div>
-    </div>
-  </header>
-
-  <section id="tabCatalogo">
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Buscar por bairro (ex: Campolim, Éden, Wanel)..." oninput="renderProperties()">
-    </div>
-    <div class="filters">
-      <button class="filter-btn active" onclick="setFilter('todos', this)">Todos</button>
-      <button class="filter-btn" onclick="setFilter('Casa', this)">Casas</button>
-      <button class="filter-btn" onclick="setFilter('Apartamento', this)">Apartamentos</button>
-      <button class="filter-btn" onclick="setFilter('Terreno', this)">Terrenos</button>
-    </div>
-    <div class="container" id="propertyList"></div>
-  </section>
-
-  <section id="tabSimulador" class="container hidden" style="margin-top: 18px;">
-    <div class="sim-box">
-      <h2>Simulador Rápido de Financiamento</h2>
-      <p class="sub">Calcule uma estimativa de entrada e parcela e envie para análise.</p>
-      <div class="form-group">
-        <label>Valor do Imóvel (R$)</label>
-        <input type="number" id="simValor" value="450000" oninput="calcularSimulacao()">
-      </div>
-      <div class="form-group">
-        <label>Valor da Entrada (R$) — mínimo sugerido 20%</label>
-        <input type="number" id="simEntrada" value="90000" oninput="calcularSimulacao()">
-      </div>
-      <div class="form-group">
-        <label>Prazo (Anos)</label>
-        <select id="simPrazo" onchange="calcularSimulacao()">
-          <option value="20">20 anos (240 meses)</option>
-          <option value="30" selected>30 anos (360 meses)</option>
-          <option value="35">35 anos (420 meses)</option>
-        </select>
-      </div>
-      <div class="sim-result">
-        <div><span>Valor Financiado:</span> <strong id="resFinanciado">R$ 360.000</strong></div>
-        <div><span>Parcela Estimada:</span> <strong id="resParcela">R$ 3.380/mês</strong></div>
-      </div>
-      <button class="btn btn-wpp" style="width:100%;" onclick="enviarSimulacaoWhatsApp()">📲 Enviar Simulação no WhatsApp</button>
-    </div>
-  </section>
-
-  <div class="modal" id="detailModal" onclick="if(event.target===this) closeModal()">
-    <div class="modal-content" id="modalBody"></div>
-  </div>
-
-  <nav class="bottom-nav">
-    <button class="nav-item active" id="navCat" onclick="switchTab('catalogo')"><span style="font-size:1.2rem;">🏠</span>Imóveis</button>
-    <button class="nav-item" id="navSim" onclick="switchTab('simulador')"><span style="font-size:1.2rem;">🧮</span>Simular Parcela</button>
-    <button class="nav-item" onclick="contatoDireto()"><span style="font-size:1.2rem;">💬</span>Falar Direto</button>
-  </nav>
-
   <script>
-    const CONFIG = {
+    var CONFIG = {
       iniciais: "CA",
       nome: "Camila Andrade | Imóveis",
       subtitulo: "Especialista em Imóveis em Sorocaba e Região",
@@ -181,4 +7,97 @@
       whatsapp: "5515991238115"
     };
 
-    const IMOVEIS = [
+    var IMOVEIS = [
+      { id: 1, tipo: "Casa", icone: "🏡", status: "Exclusivo", bairro: "Parque Campolim • Sorocaba", titulo: "Casa Térrea Moderna em Condomínio Fechado", preco: "R$ 890.000", valorNum: 890000, quartos: 3, banheiros: 4, vagas: 4, area: "185m²", descricao: "Casa térrea com 3 suítes, área gourmet completa com churrasqueira, piscina aquecida e acabamento em porcelanato próximo ao Iguatemi Esplanada." },
+      { id: 2, tipo: "Apartamento", icone: "🏢", status: "Pronto para Morar", bairro: "Wanel Ville • Sorocaba", titulo: "Apartamento Alto Padrão com Varanda Gourmet", preco: "R$ 420.000", valorNum: 420000, quartos: 2, banheiros: 2, vagas: 2, area: "74m²", descricao: "Andar alto com vista livre, 2 dormitórios (1 suíte), sala dois ambientes integrada à varanda gourmet e condomínio clube completo." },
+      { id: 3, tipo: "Casa", icone: "🏠", status: "Oportunidade", bairro: "Éden • Sorocaba", titulo: "Sobrado Novo com Espaço Gourmet e Quintal", preco: "R$ 365.000", valorNum: 365000, quartos: 3, banheiros: 3, vagas: 2, area: "130m²", descricao: "Sobrado recém-construído em rua tranquila no Éden, próximo a comércios e fácil acesso à Castelinho. Aceita FGTS e financiamento." },
+      { id: 4, tipo: "Terreno", icone: "🌳", status: "Lançamento", bairro: "Alto da Boa Vista • Sorocaba", titulo: "Terreno Plano em Condomínio de Alto Padrão", preco: "R$ 310.000", valorNum: 310000, quartos: "-", banheiros: "-", vagas: "-", area: "300m²", descricao: "Lote 100% plano pronto para construir, segurança 24h, lago privativo, quadras de tênis e beach tennis." }
+    ];
+
+    var currentFilter = "todos";
+    document.getElementById("brokerInitials").innerText = CONFIG.iniciais;
+    document.getElementById("brokerName").innerText = CONFIG.nome;
+    document.getElementById("brokerSubtitle").innerText = CONFIG.subtitulo;
+    document.getElementById("brokerCreci").innerText = CONFIG.creci;
+
+    function setFilter(tipo, btn) {
+      currentFilter = tipo;
+      document.querySelectorAll(".filter-btn").forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderProperties();
+    }
+
+    function abrirWpp(texto) {
+      var link = "https:" + "https://wa.me" + CONFIG.whatsapp + "?text=" + encodeURIComponent(texto);
+      window.open(link, "_blank");
+    }
+
+    function renderProperties() {
+      var search = document.getElementById("searchInput").value.toLowerCase();
+      var list = document.getElementById("propertyList");
+      list.innerHTML = "";
+      IMOVEIS.forEach(function(item) {
+        var matchTipo = currentFilter === "todos" || item.tipo === currentFilter;
+        var matchBusca = item.bairro.toLowerCase().indexOf(search) !== -1 || item.titulo.toLowerCase().indexOf(search) !== -1;
+        if (matchTipo && matchBusca) {
+          var card = document.createElement("div");
+          card.className = "property-card";
+          card.innerHTML = '<div class="img-banner"><span>' + item.icone + '</span><span class="badge-status">' + item.status + '</span><span class="badge-fin">Aceita Financiamento</span><span class="price-tag">' + item.preco + '</span></div>' +
+            '<div class="card-body"><div class="card-neighborhood">' + item.bairro + '</div><div class="card-title">' + item.titulo + '</div>' +
+            '<div class="specs"><div><strong>' + item.quartos + '</strong>Quartos</div><div><strong>' + item.banheiros + '</strong>Banh.</div><div><strong>' + item.vagas + '</strong>Vagas</div><div><strong>' + item.area + '</strong>Área</div></div>' +
+            '<div class="card-actions"><button class="btn btn-outline" onclick="openModal(' + item.id + ')">Ver Detalhes</button><button class="btn btn-wpp" onclick="agendarImovel(' + item.id + ')">📲 Agendar Visita</button></div></div>';
+          list.appendChild(card);
+        }
+      });
+    }
+
+    function agendarImovel(id) {
+      var item = IMOVEIS.find(function(i) { return i.id === id; });
+      abrirWpp("Olá! Vi o imóvel *" + item.titulo + "* (" + item.bairro + " - " + item.preco + ") e gostaria de agendar uma visita.");
+    }
+
+    function openModal(id) {
+      var item = IMOVEIS.find(function(i) { return i.id === id; });
+      document.getElementById("modalBody").innerHTML = '<button class="modal-close" onclick="closeModal()">✕</button><span class="card-neighborhood">' + item.bairro + '</span><h2 style="margin:6px 0 10px;font-size:1.2rem;">' + item.titulo + '</h2><div style="font-size:1.3rem;font-weight:800;color:var(--primary);margin-bottom:10px;">' + item.preco + '</div><p style="font-size:0.9rem;line-height:1.5;margin-bottom:18px;">' + item.descricao + '</p><div class="card-actions"><button class="btn btn-outline" onclick="simularImovel(' + item.valorNum + ')">🧮 Simular Parcela</button><button class="btn btn-wpp" onclick="agendarImovel(' + item.id + ')">📲 WhatsApp</button></div>';
+      document.getElementById("detailModal").classList.add("open");
+    }
+
+    function closeModal() { document.getElementById("detailModal").classList.remove("open"); }
+
+    function simularImovel(valor) {
+      closeModal();
+      document.getElementById("simValor").value = valor;
+      document.getElementById("simEntrada").value = Math.round(valor * 0.2);
+      calcularSimulacao();
+      switchTab("simulador");
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tabCatalogo").classList.toggle("hidden", tab !== "catalogo");
+      document.getElementById("tabSimulador").classList.toggle("hidden", tab !== "simulador");
+      document.getElementById("navCat").classList.toggle("active", tab === "catalogo");
+      document.getElementById("navSim").classList.toggle("active", tab === "simulador");
+    }
+
+    function calcularSimulacao() {
+      var valor = parseFloat(document.getElementById("simValor").value) || 0;
+      var entrada = parseFloat(document.getElementById("simEntrada").value) || 0;
+      var meses = (parseInt(document.getElementById("simPrazo").value) || 30) * 12;
+      var financiado = Math.max(0, valor - entrada);
+      var taxa = 0.0085;
+      var parcela = financiado > 0 ? (financiado * taxa) / (1 - Math.pow(1 + taxa, -meses)) : 0;
+      document.getElementById("resFinanciado").innerText = financiado.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+      document.getElementById("resParcela").innerText = parcela.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 }) + "/mês";
+    }
+
+    function enviarSimulacaoWhatsApp() {
+      abrirWpp("Olá! Fiz uma simulação no seu app:\n• Imóvel: R$ " + document.getElementById("simValor").value + "\n• Entrada: R$ " + document.getElementById("simEntrada").value + "\n• Parcela: " + document.getElementById("resParcela").innerText);
+    }
+
+    function contatoDireto() { abrirWpp("Olá! Vim pelo seu Catálogo VIP de Imóveis e gostaria de atendimento."); }
+
+    renderProperties();
+    calcularSimulacao();
+  </script>
+</body>
+</html>
